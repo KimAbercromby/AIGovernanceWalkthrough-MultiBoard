@@ -293,7 +293,7 @@ export const stages = [
     title: "Record decision and conditions",
     question: "What did the authorised decision-maker decide, and on what basis?",
     authority: "The officer or forum with confirmed delegation (the AI Assurance Board advises and recommends; it does not decide)",
-    evidence: ["Authority and date", "Rationale and evidence", "Conditions, owners and due dates"],
+    evidence: ["Authority and date", "Rationale and evidence", "Residual risk acceptance: who accepted it and until when", "Conditions, each with its AIG-DEC-04 Condition ID, owner and due date"],
     output: "A formal decision in AIG-DEC-03 or approved native forum minutes; linked event references only.",
     handoff: "Event-linked conditions stay traceable to their originating decision",
     record: "AIG-DEC-03 — formal decision; AIG-DEC-04 Gate Log — conditions linked to its event and AIR-ID",
@@ -327,7 +327,7 @@ export const stages = [
     evidence: ["Monitoring measures and review dates", "Incident reporting, severity and escalation", "Contestability and redress route", "Action records and change signals"],
     output: "A monitoring handoff to the designated operational sources.",
     handoff: "Monitoring and runtime records stay in their native sources",
-    record: "AIG-OPS-02 monitoring source; AIG-OPS-03 incident reports; AIG-OPS-04 challenges and redress; AIG-AGT-04 for agent authority context",
+    record: "AIG-OPS-01 section 7 Monitoring and Review Plan; AIG-OPS-02 monitoring results; AIG-OPS-03 incident reports (incident reference INC-nnnn); AIG-OPS-04 challenges and redress; AIG-AGT-04 for agent authority context",
     note: "This walkthrough is not an incident, monitoring or runtime action log. A precautionary pause is containment, logged in AIG-DEC-04 as a “Precautionary pause (containment)” event; continued suspension, resumption or withdrawal is decided by the officer or forum with confirmed delegation.",
     tierFocus: "monitor"
   },
