@@ -34,7 +34,7 @@ export const cases = [
     stageNotes: {
       0: "Capture intended service, affected people and supplier context. The intake is a draft handoff, not a Council-issued identifier.",
       4: "Determine risk and assurance needs with the responsible owners. A resident-facing context merits careful screening; this example does not predetermine a risk tier. Public-facing AI services are a High example in the Playbook (§3.10.2), so the Medium notes in this example apply only if the assessment confirms Medium; example 05 walks a Medium use.",
-      6: "Gate 4 (Procurement board) applies wherever a procurement, new contract, licence change or contract variation is needed. For an AI feature under an existing contract or licence, or a free public tool, record Gate 4 as “N/A — existing contract / free tool” with the reason, and still complete the supplier checks that apply: data processing terms and the AIG-ASS-08 sections on data protection and security (section 5) and business continuity and exit (section 8) (AIG-DEC-01 Gate 4 rule; Proposed — for Council confirmation). Gate 5 (ethics) applies from Medium, and at Low only where the Governance Checklist assigns it. At High, Gates 1, 2, 3, 5 and 6 always apply. Mark any gate that does not apply as N/A in the Gate Plan with its reason (AIG-DEC-01).",
+      6: "Gate 4 (Procurement) applies wherever a procurement, new contract, licence change or contract variation is needed. For an AI feature under an existing contract or licence, or a free public tool, record Gate 4 as “N/A — existing contract / free tool” with the reason, and still complete the supplier checks that apply: data processing terms and the AIG-ASS-08 sections on data protection and security (section 5) and business continuity and exit (section 8) (AIG-DEC-01 Gate 4 rule; Proposed — for Council confirmation). Gate 5 (ethics) applies from Medium, and at Low only where the Governance Checklist assigns it. At High, Gates 1, 2, 3, 5 and 6 always apply. Mark any gate that does not apply as N/A in the Gate Plan with its reason (AIG-DEC-01).",
       7: "Consider procurement and supplier assurance if applicable. Confirm procurement requirements and legal scope with their owners. If the service uses generative AI and its governing tier is Medium, a documented adversarial test (AIG-ASS-11 Section 7) is required before go-live (Gate 6); at High and Critical the full AIG-ASS-11 security review applies (Proposed — for Council confirmation).",
       8: "A formal decision belongs in AIG-DEC-03 or approved native forum minutes, not in this walkthrough or an event log.",
       10: "Where the adversarial test applies (resident-facing generative AI at Medium), confirm its outcome is recorded in the AIG-OPS-01 pre-go-live checklist before the Gate 6 go-live decision (Proposed — for Council confirmation)."
@@ -113,9 +113,9 @@ export const cases = [
     ],
     stageNotes: {
       0: "Record the discovery and known facts through the approved intake route. Do not backdate an approval or invent an AIR-ID.",
-      2: "Establish current use, ownership, data flows, controls and evidence. Escalate safety, rights, privacy or security concerns through their proper routes. The Register entry is marked retrospective (Playbook §3.8.3). Where ownership or purpose cannot yet be established, the system goes to the Governance Investigation pathway (§3.9.5) and a precautionary pause is considered (§4.7.17).",
+      2: "Establish current use, ownership, data flows, controls and evidence. Escalate safety, rights, privacy or security concerns through their proper routes. The Register entry is marked retrospective (Playbook §3.8.3). Where ownership or purpose cannot yet be established, the system goes to the Governance Investigation pathway (§3.9.5.1) and a precautionary pause is considered (§4.7.17).",
       6: "Gates 1 and 3 always apply to AI found already in use: the Gate 1 and 3 rule never makes them N/A for it (AIG-DEC-01). Plan the remaining gates from the governing tier as for any other use.",
-      8: "If there is a real risk of harm, the Service Owner or AI System Owner pauses the use at once, without waiting for a decision (Playbook §4.7.17). The pause is containment, not a decision: it is recorded in AIG-OPS-03 Part A and logged in AIG-DEC-04 as a “Precautionary pause (containment)” event with Outcome “Paused — pending decision”, the incident reference and a follow-up decision due date. Continued suspension, resumption, change or withdrawal is decided by the officer or forum with confirmed delegation and recorded in AIG-DEC-03 or approved native minutes; lifting the pause with the approval unchanged is logged in AIG-DEC-04 as a Decision with Outcome “Resume”. The AI Assurance Board may call for a pause and recommends, but does not decide (Proposed — for Council confirmation).",
+      8: "If there is a real risk of harm, the Service Owner or AI System Owner pauses the use at once, without waiting for a decision (Playbook §4.7.17). The pause is containment, not a decision: it is recorded in AIG-OPS-03 Part A and logged in AIG-DEC-04 as a “Precautionary pause (containment)” event with Outcome “Paused — pending decision”, the incident reference and a follow-up decision due date. Continued suspension, resumption, change or withdrawal is decided by the officer or forum with confirmed delegation and recorded in AIG-DEC-03 or approved native minutes; lifting the pause with the approval unchanged is logged in AIG-DEC-04 as a Decision with Outcome “Resume”. The AI Assurance Board may call for a pause and recommends, but does not decide unless a separate confirmed delegation gives it that authority (Proposed — for Council confirmation).",
       10: "This system is already live, so there is no first go-live to prepare. The delegated decision for each UC-ID is whether the use continues (with any conditions), stays paused, changes or is withdrawn. AIG-OPS-01 then records the conditions carried forward and the AIG-INV-04 current state is reconciled. Nothing is backdated."
     }
   },
@@ -154,12 +154,12 @@ export const cases = [
     stageNotes: {
       3: "Test whether the system can take actions in its real configuration, including tool access, delegated credentials, write permissions and human confirmation. “Unsure” is treated as Yes (action-capable) until confirmed.",
       6: "For every action-capable use (any agency tier, including T0) the Gate Plan includes Gate 2 (Technical design review, where the agentic control checkpoints are evidenced) and Gate 6 (go-live, which grants the permitted autonomy level), whatever the risk tier. Gates 1 and 3 also always apply to an action-capable use: the Gate 1 and 3 rule never makes them N/A (AIG-DEC-01).",
-      5: "Use the Agentic Triage (AIG-AGT-03) agency profile and tiering process. Do not use this illustration to assign an agency tier or grant permission. The agency tier sets a minimum pathway (T0 and T1 none; T2 Medium; T3 High; T4 High, or Critical without evidenced per-action human review; T5 Critical) and the governing tier is the higher of that and the risk-tier route. Actions without evidenced per-action human review engage the §4.4.6 Critical floor (“Unsure” counts as No). From T3 a formal AI Assurance Board recommendation precedes the decision (the Board advises; it does not decide); at T4 the AIG-ASS-11 security review is complete before the Gate 2 decision; T5 needs executive and safety escalation, and no consequential production use runs until it is resolved. Whatever the tier, every action-capable use needs the AIG-ASS-11 Security Review with a threat model, confirmed at Gate 6 (Playbook §3.10.2; AIG-DEC-01).",
+      5: "Use the Agentic Triage (AIG-AGT-03) agency profile and tiering process. Do not use this illustration to assign an agency tier or grant permission. The agency tier sets a minimum pathway (T0 and T1 none; T2 Medium; T3 High; T4 High, or Critical without evidenced per-action human review; T5 Critical) and the governing tier is the higher of that and the risk-tier route. Actions without evidenced per-action human review engage the §4.4.6 Critical floor (“Unsure” counts as No). From T3 a formal AI Assurance Board recommendation precedes the decision (the Board advises; it does not decide unless a separate confirmed delegation gives it that authority); at T4 the AIG-ASS-11 security review is complete before the Gate 2 decision; T5 needs executive and safety escalation, and no consequential production use runs until it is resolved. Whatever the tier, every action-capable use needs the AIG-ASS-11 Security Review with a threat model, confirmed at Gate 6 (Playbook §3.10.2; AIG-DEC-01).",
       7: "AIG-AGT-04 owns agent authority, permissions and delegations. It is kept in proportion: a short core record for every agent that can act, extra sheets for persistence, memory, tool discovery, credential access or delegation, and the full ASBOM at T3 and above (Playbook F.3), with the Agent Authority Graph (AIG-AGT-05) derived from it and referenced in the Decision-Ready Paper. This walkthrough does not create or modify that record.",
       8: "At Gate 6 the go-live decision-maker grants the permitted autonomy level for each UC-ID and records it in AIG-DEC-03; it is then written to AIG-AGT-04 with its decision reference, and may be lower than the level requested.",
       10: "Before go-live, AIG-OPS-01 confirms the AIG-AGT-04 runtime controls are Implemented / Evidenced and the agentic control checkpoints are re-confirmed at Gate 6. No consequential action runs before the Gate 6 decision.",
       11: "Runtime action records (AIG-AGT-06) remain in their designated source, from go-live onwards. Monitoring (AIG-OPS-02) must cover actual actions, limits, failures and revocation.",
-      12: "When an action-capable use is retired, its delegations are revoked, credentials and access removed, and the Agent Record (AIG-AGT-04) closed, as part of the Gate 8 closure evidence."
+      12: "When an action-capable use is retired, its delegations are revoked, credentials and access removed, and the Agent Record (AIG-AGT-04) closed, as part of the Gate 8 closure evidence. If use A later has actions switched on, it gains the ability to act and takes a new UC-ID (Playbook §3.10.5)."
     }
   },
   {
@@ -200,7 +200,7 @@ export const cases = [
       4: "If the assessment confirms Medium, the route below follows. Use B affects individual residents, so it is assessed on its own and may be High; it does not inherit use A's tier.",
       6: "At Medium the Gate Plan includes Gate 5 (ethics) and Gate 6 (go-live). Gate 1 applies if the system is new to the Council, needs new investment or its approval is not current; Gate 3 if there is new investment or the approval is not current; Gate 4 if a procurement or contract change is needed. Gate 2 applies only for a fundamental architectural change. Gates that do not apply are marked N/A with the reason (AIG-DEC-01).",
       7: "Structured risk assessment; Responsible AI Assessment, which the Gate 5 ethics decision relies on; DPIA where Article 35 applies; an EIA considered; and the data protection, equality and Convention-rights screening that applies at every tier (Playbook §4.5.9).",
-      8: "The AI Governance Working Group does the detailed review and the AI Assurance Board gives an assurance opinion. The officer or forum with confirmed delegation decides and records it in AIG-DEC-03 or approved minutes (Playbook §3.10.1). The Board does not decide.",
+      8: "The AI Governance Working Group does the detailed review and the AI Assurance Board gives an assurance opinion. The officer or forum with confirmed delegation decides and records it in AIG-DEC-03 or approved minutes (Playbook §3.10.1). The Board does not decide unless a separate confirmed delegation gives it that authority.",
       11: "Monthly operational monitoring, a quarterly performance review and an annual formal review by the AI Governance Working Group (Playbook §4.5.9). A change that moves the forecasts towards decisions about individuals is a material change and re-enters intake."
     }
   }
@@ -230,7 +230,7 @@ export const stages = [
   {
     title: "Confirm identity and scope",
     question: "What is in scope, and is there already a system record?",
-    authority: "Authorised Register owner",
+    authority: "Governance function (AI Register custody); Service Owner supplies facts",
     evidence: ["Verified system identity", "Related projects and components", "Known status and provenance", "Information Asset Register reference for the data the system relies on (AIG-INV-04 column AA; the asset owner stays in the Information Asset Register)"],
     output: "A proposed identity/scope handoff for reconciliation against the authorised current Register.",
     handoff: "Verify the official AIR-ID and current status against AIG-INV-04; reconcile map pointers separately",
@@ -270,7 +270,7 @@ export const stages = [
   {
     title: "Build the gate plan",
     question: "Which reviews are planned, by whom, and when?",
-    authority: "Governance coordinator and accountable owners",
+    authority: "AI Governance Lead with accountable owners; Governance secretariat records the Gate Plan",
     evidence: ["Applicable proposed gates (AIG-DEC-01 Gate Map, set by the governing tier, including any agency-tier minimum from the previous stage)", "Owners and target dates", "Non-applicable gates marked N/A, with the reason"],
     output: "A prospective Gate Plan—not proof that any gate occurred or passed.",
     handoff: "Verify the destination and exact headers before preparing a live handoff",
@@ -292,7 +292,7 @@ export const stages = [
   {
     title: "Record decision and conditions",
     question: "What did the authorised decision-maker decide, and on what basis?",
-    authority: "The officer or forum with confirmed delegation (the AI Assurance Board advises and recommends; it does not decide)",
+    authority: "The officer or forum with confirmed delegation (the AI Assurance Board advises and recommends; it does not decide unless a separate confirmed delegation gives it that authority)",
     evidence: ["Authority and date", "Rationale and evidence", "Residual risk acceptance: who accepted it and until when", "Conditions, each with its AIG-DEC-04 Condition ID, owner and due date"],
     output: "A formal decision in AIG-DEC-03 or approved native forum minutes; linked event references only.",
     handoff: "Event-linked conditions stay traceable to their originating decision",
@@ -313,7 +313,7 @@ export const stages = [
   {
     title: "Prepare release handoff",
     question: "Are outstanding conditions and operational controls resolved or explicitly managed?",
-    authority: "Release owner under the organisation's approved authority",
+    authority: "Service Owner, coordinated by the AI Governance Lead; Gate 6 sits with the go-live decision-maker",
     evidence: ["Decision and conditions", "Operational readiness", "Approved limitations and escalation routes"],
     output: "A draft release-readiness handoff for authorised review—not a deployment decision.",
     handoff: "Reconcile live handoff against exact approved workbook headers",
@@ -339,7 +339,7 @@ export const stages = [
     output: "A change or retirement handoff that preserves the system's connected history.",
     handoff: "Update only through the authorised register and event processes",
     record: "AIG-DEC-03 retirement decision per UC-ID; AIG-DEC-04 final Gate 8 event and condition closure; AIG-INV-04 current state",
-    note: "A material change re-enters intake on the same AIR-ID and is never Light-touch. Retirement is Gate 8: a delegated decision by the officer or forum holding the retirement delegation, recorded in AIG-DEC-03, with the final event in AIG-DEC-04 (AIG-DEC-01). Retirement does not erase the audit history."
+    note: "A material change re-enters intake and is never Light-touch. Which identifiers it keeps follows Playbook §3.10.5: a use that gains the ability to act takes a new UC-ID; a use that moves to a different system (a new AIR-ID, such as a replacement supplier product) takes a new UC-ID under that AIR-ID and the old UC-ID is retired at Gate 8; any other material change, including wider authority, re-enters on the same UC-ID. Retirement is Gate 8: a delegated decision by the officer or forum holding the retirement delegation, recorded in AIG-DEC-03, with the final event in AIG-DEC-04 (AIG-DEC-01). Retirement does not erase the audit history."
   }
 ];
 
