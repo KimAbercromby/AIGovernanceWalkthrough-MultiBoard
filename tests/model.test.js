@@ -166,7 +166,7 @@ test("v3.9: resident-facing generative AI at Medium needs an adversarial test be
 
 test("v3.9.2: Gate 4 follows the AIG-DEC-01 v1.8 procurement rule (N/A for an existing contract or free tool)", () => {
   const note = getStageView("resident-service", 6).caseNote;
-  assert.match(note, /Gate 4 \(Procurement board\) applies wherever a procurement, new contract, licence change or contract variation is needed/);
+  assert.match(note, /Gate 4 \(Procurement\) applies wherever a procurement, new contract, licence change or contract variation is needed/);
   assert.match(note, /existing contract or licence, or a free public tool, record Gate 4 as “N\/A — existing contract \/ free tool” with the reason/);
   assert.match(note, /data processing terms and the AIG-ASS-08 sections on data protection and security \(section 5\) and business continuity and exit \(section 8\)/);
   assert.doesNotMatch(note, /If the system is procured, the Gate Plan includes Gate 4/);
@@ -293,4 +293,16 @@ test("Light-touch, agentic and retrospective notes carry the remaining gate rule
   assert.match(getStageView("retrospective", 6).caseNote, /Gates 1 and 3 always apply to AI found already in use/);
   assert.match(getStageView("retrospective", 10).caseNote, /no first go-live.*continues.*withdrawn/);
   assert.match(stages.at(-1).note, /Retirement is Gate 8/);
+});
+
+test("material change follows the Playbook §3.10.5 UC-ID / AIR-ID rule", () => {
+  const note = stages[12].note;
+  assert.match(note, /gains the ability to act takes a new UC-ID/);
+  assert.match(note, /new AIR-ID.*new UC-ID under that AIR-ID.*retired at Gate 8/);
+  assert.match(note, /any other material change, including wider authority, re-enters on the same UC-ID/);
+  assert.doesNotMatch(note, /re-enters intake on the same AIR-ID/);
+});
+
+test("the AI Assurance Board decides only under a separate confirmed delegation", () => {
+  assert.match(stages[8].authority, /does not decide unless a separate confirmed delegation gives it that authority/);
 });
