@@ -284,8 +284,8 @@ export const stages = [
     authority: "The relevant specialist and legal/policy owners",
     evidence: ["Native specialist reviews", "Source and supplier assurance", "Applicable obligations confirmed for this case"],
     output: "Versioned evidence pointers and open questions for the appropriate owners.",
-    handoff: "AIG-INV-04 Evidence Index points to native evidence; evidence remains authoritative at source",
-    record: "AIG-INV-04 Evidence Index; AIG-AIMS-05 AIMS Applicable Requirements and Change Register and AIG-AIMS-13 AI Source Assurance and Traceability Register where relevant",
+    handoff: "AIG-INV-04 Evidence index points to native evidence; evidence remains authoritative at source",
+    record: "AIG-INV-04 Evidence index; AIG-AIMS-05 AIMS Applicable Requirements and Change Register and AIG-AIMS-13 AI Source Assurance and Traceability Register where relevant",
     note: "EU AI Act, ATRS, procurement and standards questions require case-specific confirmation. At High, an independent assurance review applies (Playbook §4.5.9, §6.3); at Critical, independent challenge and independent assurance (§3.10.1, §4.5.9) (Proposed — for Council confirmation).",
     tierFocus: "assess"
   },
@@ -397,7 +397,7 @@ export const recordBoundaries = [
     number: "AIG-INV-04",
     label: "SYSTEM & ASSURANCE",
     title: "Permanent identity, current state",
-    text: "AIG-INV-04 is the proposed Register artefact for the Council-issued AIR-ID and current system/assurance state. The Evidence Index keeps versioned pointers to native evidence; neither a proposed map nor this walkthrough replaces it.",
+    text: "AIG-INV-04 is the proposed Register artefact for the Council-issued AIR-ID and current system/assurance state. The Evidence index keeps versioned pointers to native evidence; neither a proposed map nor this walkthrough replaces it.",
     color: "navy"
   },
   {
